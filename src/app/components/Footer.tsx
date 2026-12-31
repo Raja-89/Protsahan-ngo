@@ -99,7 +99,7 @@ export function Footer() {
               <li className="flex items-center space-x-2 sm:space-x-3 justify-center sm:justify-start">
                 <Instagram size={16} className="text-[#ffc554] flex-shrink-0" />
                 <a
-                  href="https://www.instagram.com/protsahan.ekpathsala/"
+                  href="https://www.instagram.com/protsahan.ekpathshala/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-xs sm:text-sm text-gray-300 hover:text-white transition-colors"

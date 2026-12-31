@@ -4,34 +4,28 @@ import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 export function Memories() {
   const galleryImages = [
     {
-      url: '',
-      title: 'Classroom Sessions',
-      description: 'Daily learning and growth',
+      url: '/OurMission.webp',
+      title: 'Classroom sessions',
     },
     {
-      url: '',
-      title: 'Happy Faces',
-      description: 'The joy of learning',
+      url: '/OurJourney.webp',
+      title: 'A day outdoors',
     },
     {
-      url: '',
-      title: 'Study Materials',
-      description: 'Tools for success',
+      url: '/OurMemories.webp',
+      title: 'Art on the walls',
     },
     {
-      url: '',
-      title: 'Graduation Day',
-      description: 'Celebrating achievements',
+      url: '/Timeline.webp',
+      title: 'At Protsahan',
     },
     {
-      url: '',
-      title: 'Group Study',
-      description: 'Learning together',
+      url: '/AboutProtsahan.webp',
+      title: 'Community gatherings',
     },
     {
-      url: '',
-      title: 'Mentorship',
-      description: 'Guiding the next generation',
+      url: '/OurStudents.webp',
+      title: 'Time together',
     },
   ];
 
@@ -68,11 +62,11 @@ export function Memories() {
       <section className="relative text-white py-12 sm:py-16 lg:py-20">
         <div className="absolute inset-0">
           <ImageWithFallback
-            src="/OurMemories.png"
+            src="/OurMemories.webp"
             alt="Memories"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-600/40 to-purple-800/40" />
+          <div className="absolute inset-0 bg-[#10283e]/75" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -126,10 +120,10 @@ export function Memories() {
                     className="w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-100 transition-opacity flex items-end">
                   <div className="p-3 sm:p-4 text-white">
                     <h3 className="text-base sm:text-lg font-semibold mb-1">{image.title}</h3>
-                    <p className="text-xs sm:text-sm text-gray-200">{image.description}</p>
+
                   </div>
                 </div>
               </div>
@@ -183,7 +177,7 @@ export function Memories() {
       </section>
 
       {/* Message Section */}
-      <section className="bg-purple-600 text-white py-16">
+      <section className="bg-[#16354d] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Heart className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl mb-4">Creating Lasting Memories</h2>

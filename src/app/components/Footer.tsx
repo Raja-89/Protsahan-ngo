@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 export function Footer() {
   return (
-    <footer className="bg-[#181616] text-white relative overflow-hidden isolate before:absolute before:inset-0 before:bg-[#181616] before:z-0 before:pointer-events-none">
+    <footer id="contact" tabIndex={-1} className="bg-[#142e45] text-white relative overflow-hidden isolate before:absolute before:inset-0 before:bg-[#142e45] before:z-0 before:pointer-events-none">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
           {/* About Section */}
@@ -12,7 +12,7 @@ export function Footer() {
               <img
                 src="/protsahan-logo.png"
                 alt="Protsahan logo"
-                className="w-8 sm:w-9 lg:w-10 h-8 sm:h-9 lg:h-10 object-contain"
+                className="bg-white rounded-full w-8 sm:w-9 lg:w-10 h-8 sm:h-9 lg:h-10 object-contain"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   if (!target.src.endsWith('protsahan-logo.svg')) {
@@ -27,7 +27,7 @@ export function Footer() {
               Transforming lives in Gejha Village, Noida.
             </p>
             <div className="flex items-center space-x-2 text-xs sm:text-sm text-gray-300 justify-center sm:justify-start">
-              <Heart className="text-[#d62828] flex-shrink-0" size={16} />
+              <Heart className="text-[#ffc554] flex-shrink-0" size={16} />
               <span>Making education accessible for all</span>
             </div>
             <p className="text-gray-400 mt-3 sm:mt-4 text-xs">
@@ -37,7 +37,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="text-center sm:text-left">
-            <h3 className="text-base sm:text-lg lg:text-xl mb-3 sm:mb-4 text-[#d62828] font-semibold">Quick Links</h3>
+            <h3 className="text-base sm:text-lg lg:text-xl mb-3 sm:mb-4 text-[#ffc554] font-semibold">Quick Links</h3>
             <ul className="space-y-1.5 sm:space-y-2">
               <li>
                 <Link to="/" className="text-xs sm:text-sm text-gray-300 hover:text-white transition-colors">
@@ -65,10 +65,10 @@ export function Footer() {
 
           {/* Contact Info */}
           <div className="text-center sm:text-left">
-            <h3 className="text-base sm:text-lg lg:text-xl mb-3 sm:mb-4 text-[#d62828] font-semibold">Contact Us</h3>
+            <h3 className="text-base sm:text-lg lg:text-xl mb-3 sm:mb-4 text-[#ffc554] font-semibold">Contact Us</h3>
             <ul className="space-y-2">
               <li className="flex items-start space-x-2 sm:space-x-3 justify-center sm:justify-start">
-                <MapPin size={16} className="text-[#9bb54c] mt-0.5 flex-shrink-0" />
+                <MapPin size={16} className="text-[#ffc554] mt-0.5 flex-shrink-0" />
                 <a 
                   href="https://maps.app.goo.gl/HSPAseMczUxgEqHU7" 
                   target="_blank" 
@@ -79,7 +79,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center space-x-2 sm:space-x-3 justify-center sm:justify-start">
-                <Phone size={16} className="text-[#9bb54c] flex-shrink-0" />
+                <Phone size={16} className="text-[#ffc554] flex-shrink-0" />
                 <a 
                   href="tel:+919999538269" 
                   className="text-xs sm:text-sm text-gray-300 hover:text-white transition-colors"
@@ -88,16 +88,16 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center space-x-2 sm:space-x-3 justify-center sm:justify-start">
-                <Mail size={16} className="text-[#9bb54c] flex-shrink-0" />
+                <Mail size={16} className="text-[#ffc554] flex-shrink-0" />
                 <a 
                   href="mailto:protsahan.ekpathshala@gmail.com" 
                   className="text-xs sm:text-sm text-gray-300 hover:text-white transition-colors"
                 >
-                  Email
+                  protsahan.ekpathshala@gmail.com
                 </a>
               </li>
               <li className="flex items-center space-x-2 sm:space-x-3 justify-center sm:justify-start">
-                <Instagram size={16} className="text-[#9bb54c] flex-shrink-0" />
+                <Instagram size={16} className="text-[#ffc554] flex-shrink-0" />
                 <a
                   href="https://www.instagram.com/protsahan.ekpathsala/"
                   target="_blank"
@@ -108,7 +108,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-center space-x-2 sm:space-x-3 justify-center sm:justify-start">
-                <Facebook size={16} className="text-[#9bb54c] flex-shrink-0" />
+                <Facebook size={16} className="text-[#ffc554] flex-shrink-0" />
                 <a
                   href="https://www.facebook.com/protsahangejha"
                   target="_blank"
@@ -122,7 +122,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#2a2626] mt-6 sm:mt-8 lg:mt-8 pt-6 sm:pt-8 lg:pt-8 text-center text-gray-400 text-xs sm:text-sm">
+        <div className="border-t border-[#365067] mt-6 sm:mt-8 lg:mt-8 pt-6 sm:pt-8 lg:pt-8 text-center text-gray-400 text-xs sm:text-sm">
           <p>&copy; {new Date().getFullYear()} Protsahan. All rights reserved.</p>
           <p className="mt-2">
             Transforming lives through education since 2013

@@ -42,11 +42,11 @@ export function About() {
       <section className="relative text-white py-12 sm:py-16 lg:py-20">
         <div className="absolute inset-0">
           <ImageWithFallback
-            src="/AboutProtsahan.png"
+            src="/AboutProtsahan.webp"
             alt="About Protsahan"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-600/40 to-blue-800/40" />
+          <div className="absolute inset-0 bg-[#10283e]/75" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -81,7 +81,7 @@ export function About() {
             </div>
             <div className="relative h-48 sm:h-64 md:h-80 lg:h-96 rounded-lg overflow-hidden shadow-xl order-1 md:order-none">
               <ImageWithFallback
-                src="/OurJourney.png"
+                src="/OurJourney.webp"
                 alt="Education books"
                 className="w-full h-full object-cover"
               />
@@ -176,7 +176,7 @@ export function About() {
       </section>
 
       {/* Vision Section */}
-      <section className="bg-blue-600 text-white py-12 sm:py-16 lg:py-20">
+      <section className="bg-[#16354d] text-white py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
             <BookOpen className="w-12 sm:w-14 lg:w-16 h-12 sm:h-14 lg:h-16 mx-auto mb-4 sm:mb-6" />

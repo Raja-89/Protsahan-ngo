@@ -34,7 +34,7 @@ export function Students() {
       name: 'Shilpee',
       status: 'B.Com Hons, Sri Venkateswara College, Delhi University',
       achievement: 'Making steady progress in her studies and now tutoring younger students in her meantime',
-      image: '',
+      image: '/Shilpee.webp',
     },
     {
       name: 'Raja Rathour',
@@ -74,11 +74,11 @@ export function Students() {
       <section className="relative text-white py-12 sm:py-16 lg:py-20">
         <div className="absolute inset-0">
           <ImageWithFallback
-            src="/OurStudents.png"
+            src="/OurStudents.webp"
             alt="Our Students"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-green-600/40 to-green-800/40" />
+          <div className="absolute inset-0 bg-[#10283e]/75" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -123,12 +123,9 @@ export function Students() {
                 key={index}
                 className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow"
               >
-                <div className="relative h-40 sm:h-48">
-                  <ImageWithFallback
-                    src={student.image}
-                    alt={student.name}
-                    className="w-full h-full object-cover"
-                  />
+                <div className="avatar">
+                  {student.image ? <img src={student.image} alt="" /> :
+                    student.name.split(' ').map(word => word[0]).join('')}
                 </div>
                 <div className="p-4 sm:p-5 lg:p-6">
                   <h3 className="text-base sm:text-lg lg:text-xl mb-2 font-semibold">{student.name}</h3>
@@ -190,7 +187,7 @@ export function Students() {
       <section
         className="relative text-white py-10 sm:py-14 lg:py-16 overflow-hidden"
         style={{
-          backgroundImage: "url('/Footer.png')",
+          backgroundImage: "url('/Footer.webp')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',

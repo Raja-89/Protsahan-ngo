@@ -1,6 +1,31 @@
-import { GraduationCap, Users, Heart, Target, BookOpen, Award } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, CalendarDays, GraduationCap, Users, Heart, Target, BookOpen, Award, School, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { updates } from '../updates';
+
+const photos = [
+  ['/OurJourney.webp', 'Students and teachers gathered in the park'],
+  ['/OurMemories.webp', 'A student painting a colourful mural'],
+  ['/Timeline.webp', 'The group outside Protsahan in Gejha Village'],
+];
+
+function PhotoGallery() {
+  const [index, select] = useState(0);
+  return (
+    <div className="photos" role="region" aria-label="Photos from Protsahan">
+      <svg className="rays" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M14 41 Q11 23 16 6 M34 49 L59 16 M47 68 L75 57" stroke="#f6ad24" strokeWidth="7" fill="none" strokeLinecap="round"/>
+      </svg>
+      <div className="frame" aria-live="polite">
+        <img src={photos[index][0]} alt={photos[index][1]} />
+        <div className="controls">
+          <button aria-label="Previous photo" onClick={() => select((index + photos.length - 1) % photos.length)}><ChevronLeft/></button>
+          <button aria-label="Next photo" onClick={() => select((index + 1) % photos.length)}><ChevronRight/></button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Home() {
   const features = [
@@ -51,191 +76,69 @@ export function Home() {
     },
   ];
 
-  const heroImage = '/image.png';
-
+  const icons = [CalendarDays, Users, School, GraduationCap];
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden text-white">
-        <div className="absolute inset-0">
-          <ImageWithFallback
-            src={heroImage}
-            alt="Students engaged in learning"
-            className="w-full h-full object-cover brightness-90"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#d62828]/85 via-[#d62828]/75 to-[#b71c1c]/80" />
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-12 items-center">
-            <div className="backdrop-blur-sm bg-[#d62828]/20 p-4 sm:p-6 rounded-xl">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl mb-4 sm:mb-6 drop-shadow-sm font-bold">
-                Empowering Children Through Education
-              </h1>
-              <p className="text-base sm:text-lg lg:text-xl mb-6 sm:mb-8 text-red-50 drop-shadow">
-                Transforming lives in Gejha Village, Noida since October 6, 2013. 
-                Providing free, quality education to children from low and middle-income families.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <Link
-                  to="/about"
-                  className="bg-white text-[#d62828] px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-gray-100 transition-colors font-semibold shadow text-center text-sm sm:text-base"
-                >
-                  Learn More
-                </Link>
-                <Link
-                  to="/students"
-                  className="border-2 border-white text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-white hover:text-[#d62828] transition-colors font-semibold backdrop-blur-sm text-center text-sm sm:text-base"
-                >
-                  Meet Our Students
-                </Link>
-              </div>
-            </div>
-            <div className="relative w-full rounded-lg overflow-hidden bg-white/10 backdrop-blur border border-white/30 shadow-xl">
-              <ImageWithFallback
-                src={heroImage}
-                alt="Students engaged in learning"
-                className="w-full h-auto object-contain p-3"
-              />
+    <div className="home">
+      <section className="intro">
+        <div className="wrap hero">
+          <div>
+            <p className="kicker"><MapPin size={17}/> Gejha Village, Noida</p>
+            <h1>Every child<br/>deserves an<br/><em>education.
+              <svg viewBox="0 0 380 22" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="#ffbf36" d="M2 17Q155 -11 377 12Q386 14 372 17Q197 7 13 22Z"/>
+              </svg>
+            </em></h1>
+            <p className="summary">Since 2013, Protsahan has provided free classes, mentorship and career guidance to children in Gejha Village.</p>
+            <div className="actions">
+              <Link className="action" to="/about">Our Story <ArrowRight size={18}/></Link>
+              <Link className="action secondary" to="/students">Meet Our Students</Link>
             </div>
           </div>
+          <PhotoGallery/>
         </div>
       </section>
-
-      {/* Stats Section */}
-      <section className="bg-white py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-2xl sm:text-3xl lg:text-4xl text-[#d62828] font-bold mb-1 sm:mb-2">{stat.number}</div>
-                <div className="text-xs sm:text-sm lg:text-base text-gray-600">{stat.label}</div>
-              </div>
-            ))}
-          </div>
+      <section className="impact" aria-label="Our impact">
+        <div className="wrap">
+          {stats.map(({ number, label }, i) => {
+            const Icon = icons[i];
+            return <div key={label}><Icon strokeWidth={1.6}/><div><b>{number}</b>{label}</div></div>;
+          })}
         </div>
       </section>
-
-      {/* Features Section */}
-      <section className="bg-gray-50 py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 sm:mb-12 lg:mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl mb-2 sm:mb-4 text-[#d62828] font-bold">What We Offer</h2>
-            <p className="text-sm sm:text-base lg:text-lg text-gray-600">
-              Comprehensive support for holistic development
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className="bg-white p-4 sm:p-5 lg:p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-t-4 border-[#d62828] hover:border-[#9bb54c]"
-              >
-                <div className="text-[#d62828] mb-3 sm:mb-4">{feature.icon}</div>
-                <h3 className="text-base sm:text-lg lg:text-xl mb-2 font-semibold text-gray-900">{feature.title}</h3>
-                <p className="text-sm sm:text-base text-gray-600">{feature.description}</p>
-              </div>
-            ))}
-          </div>
+      <section className="wrap block-space" id="updates">
+        <div className="heading-row">
+          <h2>Recent Updates</h2>
+          <Link to="/timeline">View Timeline <ArrowRight size={17}/></Link>
         </div>
-      </section>
-
-      {/* Mission Section */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
-            <div className="relative h-48 sm:h-64 md:h-80 lg:h-96 rounded-lg overflow-hidden order-1 md:order-none">
-              <ImageWithFallback
-                src="/OurMission.png"
-                alt="Happy students learning"
-                className="w-full h-full object-cover rounded-lg"
-              />
-            </div>
-            <div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl mb-4 sm:mb-6 text-[#d62828] font-bold">Our Mission</h2>
-              <p className="text-sm sm:text-base lg:text-lg text-gray-700 mb-3 sm:mb-4">
-                Our journey began on October 6, 2013, with the establishment of 'Protsahan.' 
-                Our primary objective was to bring education to out-of-school children and dropouts, 
-                particularly those from low and middle-income families in Gejha Village, Noida.
-              </p>
-              <p className="text-sm sm:text-base lg:text-lg text-gray-700 mb-4 sm:mb-6">
-                Over the past decade, we have facilitated the enrollment of over a hundred children 
-                into local government schools. With minimal financial resources, we have positively 
-                impacted the lives of over 300 families in the village.
-              </p>
-              <Link
-                to="/about"
-                className="inline-block bg-[#d62828] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-[#b71c1c] transition-colors font-semibold text-sm sm:text-base"
-              >
-                Read Our Full Story
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="bg-[#f7f2f2] py-12 sm:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 sm:mb-12 lg:mb-16">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl mb-2 sm:mb-4 text-[#d62828] font-bold">Student Stories</h2>
-            <p className="text-sm sm:text-base lg:text-lg text-gray-600">
-              Hear from our students about their transformative journey
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-white p-4 sm:p-5 lg:p-6 rounded-lg shadow-md border-l-4 border-[#9bb54c]">
-                <p className="text-xs sm:text-sm lg:text-base text-gray-700 mb-3 sm:mb-4 italic">"{testimonial.text}"</p>
-                <div className="border-t pt-3 sm:pt-4">
-                  <p className="font-semibold text-sm sm:text-base text-gray-900">{testimonial.name}</p>
-                  <p className="text-xs sm:text-sm text-[#d62828] font-medium">{testimonial.role}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="bg-gradient-to-r from-[#d62828] to-[#b71c1c] text-white py-10 sm:py-14 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-4 sm:mb-6">
-            <div className="bg-white rounded-lg shadow-lg p-2 sm:p-3">
-              <img
-                src="/protsahan-logo.png"
-                alt="Protsahan logo"
-                className="w-16 sm:w-20 lg:w-24 h-16 sm:h-20 lg:h-24 object-contain"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  if (!target.src.endsWith('protsahan-logo.svg')) {
-                    target.src = '/protsahan-logo.svg';
-                  }
-                }}
-              />
-            </div>
-          </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl mb-3 sm:mb-4 font-bold">Join Us in Making a Difference</h2>
-          <p className="text-sm sm:text-base lg:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto">
-            Help us continue our mission of providing free, quality education to children in need. 
-            Your support can change lives.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-            <Link
-              to="/students"
-              className="bg-white text-[#d62828] px-6 sm:px-8 py-2 sm:py-3 rounded-lg hover:bg-gray-100 transition-colors font-semibold text-sm sm:text-base text-center"
-            >
-              Meet Our Students
+        <div className="news">
+          {updates.slice(0, 3).map(item =>
+            <Link to={item.link} key={item.title}>
+              <img loading="lazy" src={item.image} alt=""/>
+              <div><small>{item.date}</small><h3>{item.title}</h3></div>
+              <ArrowUpRight size={18}/>
             </Link>
-            <Link
-              to="/timeline"
-              className="border-2 border-white text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg hover:bg-white hover:text-[#d62828] transition-colors font-semibold text-sm sm:text-base text-center"
-            >
-              View Our Journey
-            </Link>
+          )}
+        </div>
+      </section>
+      <section className="offer">
+        <div className="wrap block-space">
+          <h2>How we support students</h2>
+          <div className="programs">
+            {features.map(feature =>
+              <div key={feature.title}>{feature.icon}<h3>{feature.title}</h3><p>{feature.description}</p></div>
+            )}
           </div>
         </div>
       </section>
+      <section className="wrap block-space">
+        <div className="heading-row"><h2>Student voices</h2><Link to="/students">Meet Our Students <ArrowRight size={17}/></Link></div>
+        <div className="voices">
+          {testimonials.map(({name, role, text}) =>
+            <figure key={name}><blockquote>“{text}”</blockquote><figcaption><strong>{name}</strong> · {role}</figcaption></figure>
+          )}
+        </div>
+      </section>
+      <section className="invite"><h2>Help a child keep learning</h2><Link to="#contact" className="action"><Heart size={18}/> Get in Touch</Link></section>
     </div>
   );
 }

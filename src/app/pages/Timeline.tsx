@@ -94,7 +94,7 @@ export function Timeline() {
     },
     {
       year: '2024',
-      month: 'Present',
+      month: '',
       icon: <TrendingUp className="w-6 h-6" />,
       title: 'Continuing the Journey',
       description: 'Multiple students in college, high school students excelling in board exams, and alumni giving back to the community.',
@@ -124,11 +124,11 @@ export function Timeline() {
       <section className="relative text-white py-12 sm:py-16 lg:py-20">
         <div className="absolute inset-0">
           <img
-            src="/Timeline.png"
+            src="/Timeline.webp"
             alt="Our Timeline"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/40 to-indigo-800/40" />
+          <div className="absolute inset-0 bg-[#10283e]/75" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -182,6 +182,8 @@ export function Timeline() {
                 return (
                   <div
                     key={index}
+                    id={`year-${event.year}`}
+                    tabIndex={-1}
                     className={`relative flex items-center ${
                       isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
                     } flex-col md:gap-8`}
@@ -255,7 +257,7 @@ export function Timeline() {
       </section>
 
       {/* Future Vision */}
-      <section className="bg-indigo-600 text-white py-16">
+      <section className="bg-[#16354d] text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <TrendingUp className="w-16 h-16 mx-auto mb-6" />
           <h2 className="text-4xl mb-4">Looking Ahead</h2>
